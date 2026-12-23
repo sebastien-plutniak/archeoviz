@@ -400,12 +400,12 @@ app_server <- function(input, output, session) {
     reverse.x <- grepl("x", getShinyOption("reverse.square.names"))
     reverse.y <- grepl("y", getShinyOption("reverse.square.names"))
     
-    if(reverse.x & ! is.null(squares$square_x)){
+    if(reverse.x & length(squares$square_x) > 0){
       squares$square_x <- factor(squares$square_x)
       squares$square_x <- factor(squares$square_x,
                                  labels = rev(levels(squares$square_x)) )
     }
-    if(reverse.y & ! is.null(squares$square_x)){
+    if(reverse.y & length(squares$square_y) > 0){
       squares$square_y <- factor(squares$square_y)
       squares$square_y <- factor(squares$square_y,
                                  labels = rev(levels(squares$square_y)) )
